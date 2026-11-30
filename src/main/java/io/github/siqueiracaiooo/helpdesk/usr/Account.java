@@ -1,11 +1,11 @@
 package io.github.siqueiracaiooo.helpdesk.usr;
-
 import jakarta.persistence.*;
+
+@Entity
 
 
 public class Account {
     private String passwordHash;
-
     @Column(nullable = false)
     private boolean active = true;
 // a conta pode ser desativada por um ADM, por isso ela já entra como true,
@@ -14,6 +14,16 @@ public class Account {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private AccountType accountType;
+
+    @Id
+    private Long id;
+
+    @OneToOne
+    @MapsId
+    @JoinColumn(name = "user_id")
+    private User user;
+
+
 
 //Getters And Setters
 
