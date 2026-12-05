@@ -38,40 +38,39 @@ public class CpfValidator {
         return 11 - remainder;
     }
 
-    public static boolean isValidCpf(String cpf) {
-        cpf = normalizeCpf(cpf);
-        if (cpf.length() != 11) {
+    private static boolean isValidNormalizedCpf(String cpf){
+        if (cpf.length() != 11){
             return false;
         }
 
-        if (cpf.chars().distinct().count() == 1) {
+        if (cpf.chars().distinct().count() == 1){
             return false;
         }
-
         int firstDigit = calculateFirstDigit(cpf);
 
-        if (firstDigit != Character.getNumericValue(cpf.charAt(9))) {
+        if (firstDigit != Character.getNumericValue(cpf.charAt(9))){
             return false;
         }
 
         int secondDigit = calculateSecondDigit(cpf);
-
-        if (secondDigit != Character.getNumericValue(cpf.charAt(10))) {
+        if (secondDigit != Character.getNumericValue(cpf.charAt(10))){
             return false;
         }
 
         return true;
     }
 
+    public static boolean isValidCpf(String cpf){
+        String normalizedCpf = normalizeCpf(cpf);
+        return isValidNormalizedCpf(normalizedCpf);
+    }
+
     public static String validateAndNormalize(String cpf){
         String normalizedCpf = normalizeCpf(cpf);
 
-        if (!isValidCpf(normalizedCpf)){
+        if (!isValidNormalizedCpf(normalizedCpf)){
             throw new IllegalArgumentException("Invalid CPF");
         }
         return normalizedCpf;
     }
-
-
-
 }
