@@ -52,7 +52,9 @@ public class User {
     public void setCpf(String cpf) {
         this.cpf = CpfValidator.validateAndNormalize(cpf);
     }
-
+    public String getCpf() {
+        return cpf;
+    }
 
     public void setPhoneNumber(String phoneNumber) {
         if (phoneNumber == null || phoneNumber.isBlank()){
@@ -80,11 +82,12 @@ public class User {
     }
     public void setPersonalEmail(String personalEmail) {
         if (personalEmail == null || personalEmail.isBlank()){
-            throw new IllegalArgumentException("Personal Email cannot be null/not unique");
+            throw new IllegalArgumentException("invalid professional email");
         }
         else if (!personalEmail.contains("@")){
             throw new IllegalArgumentException("Invalid Email");
         }
         this.personalEmail = personalEmail;
     }
+
 }
