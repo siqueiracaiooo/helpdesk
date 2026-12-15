@@ -15,6 +15,10 @@ public class TeamMembershipId implements Serializable {
     @Column(name = "team_id")
     private Long teamId;
 
+    public TeamMembershipId(Long id, Long id1) {
+        
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {

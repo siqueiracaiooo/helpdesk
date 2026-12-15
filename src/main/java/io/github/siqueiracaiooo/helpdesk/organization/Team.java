@@ -29,8 +29,20 @@ public class Team {
         setParentTeam(parentTeam);
     }
 
-
-
+    @ManyToOne
+    @JoinColumns({
+            @JoinColumn(
+                    name = "leader_user_id",
+                    referencedColumnName = "user_id"
+            ),
+            @JoinColumn(
+                    name = "id",
+                    referencedColumnName = "team_id",
+                    insertable = false,
+                    updatable = false
+            )
+    })
+    private TeamMembership leader;
 
 
 
@@ -61,4 +73,12 @@ public class Team {
     public void setActive(boolean active) {
         this.active = active;
     }
+
+    public TeamMembership getLeader() {
+        return leader;
+    }
+    public void setLeader(TeamMembership leader) {
+        this.leader = leader;
+    }
+
 }
