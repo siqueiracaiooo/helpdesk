@@ -78,7 +78,19 @@ public class Team {
         return leader;
     }
     public void setLeader(TeamMembership leader) {
-        this.leader = leader;
-    }
+        if (leader != null) {
+            Team leaderTeam = leader.getTeam();
 
+            boolean sameTeam = leaderTeam == this ||
+                    (leaderTeam != null &&
+                            leaderTeam.getId() != null &&
+                            this.id != null &&
+                            leaderTeam.getId().equals(this.id));
+
+            if (!sameTeam) {
+                throw new IllegalArgumentException("Leader must belong to this team");
+            }
+        }
+                this.leader = leader;
+    }
 }

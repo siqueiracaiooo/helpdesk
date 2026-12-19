@@ -25,11 +25,20 @@ public class TeamMembership {
     private TeamRole teamRole;
 
     public TeamMembership(User user, Team team, TeamRole teamRole) {
+        if (user == null || team == null || teamRole == null){
+            throw new IllegalArgumentException("User, team and teamRole cannot be null");
+        }
+
+        if (user.getId() == null || team.getId() == null){
+            throw new IllegalArgumentException("User and team must be persisted");
+        }
+
         this.user = user;
         this.team = team;
         this.teamRole = teamRole;
         this.id = new TeamMembershipId(user.getId(), team.getId());
     }
+
 
 
 

@@ -1,7 +1,6 @@
 package io.github.siqueiracaiooo.helpdesk.organization;
 
 import jakarta.persistence.*;
-
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -15,8 +14,9 @@ public class TeamMembershipId implements Serializable {
     @Column(name = "team_id")
     private Long teamId;
 
-    public TeamMembershipId(Long id, Long id1) {
-        
+    public TeamMembershipId(Long userId, Long teamId) {
+        this.userId = userId;
+        this.teamId = teamId;
     }
 
     @Override
@@ -40,7 +40,6 @@ public class TeamMembershipId implements Serializable {
 
 
     public TeamMembershipId(){
-
     }
 
 
